@@ -1,0 +1,8 @@
+/.lake
+/references
+/logs
+*.olean
+output.txt
+output2.txt
+.DS_Store
+/scratch

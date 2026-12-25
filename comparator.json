@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Paper2.main_seqLp_prod",
+    "Paper2.main_c0_prod",
+    "Paper2.main_complemented_seqLp",
+    "Paper2.main_complemented_c0",
+    "Paper2.markushevich_basis",
+    "Paper2.sobczyk_theorem",
+    "Paper2.corollary_sobczyk_embedding",
+    "Paper2.corollary_sobczyk_subspace",
+    "Paper2.bessaga_pelczynski_theorem",
+    "Paper2.corollary_bessaga_pelczynski_embedding",
+    "Paper2.corollary_bessaga_pelczynski_subspace",
+    "Paper2.corollary_james_space",
+    "Paper2.corollary_james_space_universal",
+    "Paper2.corollary_lp_direct_sum",
+    "Paper2.corollary_c0_direct_sum",
+    "Paper2.corollary_closed_compl_seqLp",
+    "Paper2.corollary_closed_compl_c0",
+    "Paper2.proposition_sharp_sandwich_boundary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

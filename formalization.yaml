@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal Hypercyclicity on Separable Banach Spaces Containing Complemented l^p or c_0"
+  description: >-
+    A Lean 4 and Mathlib formalization of the Basis-Free Sandwich Factorization theorem and its
+    Banach-space geometric corollaries. For every Z in {l^p(N) : 1 <= p < infinity} union {c_0(N)}
+    and every separable complex Banach space Y (with no Schauder basis, FDD, or approximation
+    property assumed), X = Z x Y admits a transitive quasinilpotent bounded linear operator Q_X
+    whose exponential exp(i Q_X) has spectrum {1} and makes every nonzero orbit dense in X (in
+    particular, both non-ISP and non-ISubP hold). The repository also includes self-contained Lean
+    proofs of Markushevich's theorem (1943), Sobczyk's theorem (1941, via Veech's 1971 cluster-point
+    argument), the Bessaga-Pelczynski theorem (1958, Theorem 4), the concrete construction and
+    complementation of complex James space J, arbitrary l^p- and c_0-direct sums of nontrivial
+    separable Banach spaces, and sharpness of the complemented l^p/c_0 sandwich boundary. The
+    tightened sequence-space power-recursion step builds on the upstream Lean formalization
+    PALOMAR-2026-12-07-000002 (CoolRmal/transitive-operators).
+  authors: [Daidipya Mathur]
+  responsible_maintainers: [Daidipya Mathur]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Universal Hypercyclicity on Separable Banach Spaces Containing Complemented l^p or c_0 (unpublished research manuscript)"
+    type: "original-proof"
+    relationship: "other"
+    location: "Sections 1-6"
+    note: >-
+      Unpublished research manuscript accompanying this repository. All core theorems and
+      structural lemmas (Theorem 1.1, Corollaries 1.2-1.5, Corollary 1.6(ii), Lemma 2.3,
+      Lemma 3.1, Propositions 3.2, 3.4, 4.1, 4.2, and 6.1) are formalized unconditionally in Lean.
+    author_endorsement: "n/a"
+  - title: "Transitive operators on classical Banach spaces: prescribed spectra, inversion, dense orbits and norm closure"
+    authors: ["CoolRmal"]
+    id: "PALOMAR-2026-12-07-000002; https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe"
+    type: "other"
+    relationship: "dependency"
+    location: "TransitiveOperators.SeqSpace"
+    note: >-
+      Imported as a pinned Lake dependency for the SeqSpace two-norm difference-coordinate tower
+      primitives, weight certificates, PathLemma, and PowerLemma.
+    author_endorsement: "not-contacted"
+  - title: "Projection of the space (m) on its subspace (c_0)"
+    authors: ["A. Sobczyk"]
+    id: "Bull. Amer. Math. Soc. 47 (1941), 938-947"
+    type: "paper"
+    relationship: "background"
+    note: "Formalized directly via W. A. Veech's 1971 cluster-point proof in Paper2/SobczykBP.lean."
+    author_endorsement: "n/a"
+  - title: "Short proof of Sobczyk's theorem"
+    authors: ["W. A. Veech"]
+    id: "Proc. Amer. Math. Soc. 28 (1971), 627-628"
+    type: "paper"
+    relationship: "background"
+    note: "Provides the weak*-cluster-point proof formalized in Paper2.sobczyk_projection."
+    author_endorsement: "n/a"
+  - title: "On bases and unconditional convergence of series in Banach spaces"
+    authors: ["C. Bessaga", "A. Pełczyński"]
+    id: "Studia Math. 17 (1958), 151-164"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 4"
+    note: "The implication c_0 embeds into X* => X contains a complemented copy of l^1 is formalized directly in Paper2/SobczykBP.lean."
+    author_endorsement: "n/a"
+  - title: "On bases (in the wide sense) for linear spaces"
+    authors: ["A. I. Markushevich"]
+    id: "Dokl. Akad. Nauk SSSR 41 (1943), 227-229"
+    type: "paper"
+    relationship: "background"
+    note: "Existence of a normalized Markushevich basis on every infinite-dimensional separable complex normed space is proved from scratch in Paper2/Markushevich.lean."
+    author_endorsement: "n/a"
+  - title: "Bases and reflexivity of Banach spaces"
+    authors: ["R. C. James"]
+    id: "Ann. of Math. (2) 52 (1950), 518-527"
+    type: "paper"
+    relationship: "background"
+    note: "The concrete complex James space J is constructed and shown to contain a complemented l^2 in Paper2/James.lean."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-07-000002"
+    relationship: "depends-on"
+    note: "Pinned dependency https://github.com/CoolRmal/transitive-operators.git at commit 370686330be62860af62527c9f4aa1683fb56afe."
+
+classification:
+  arxiv: ["math.FA", "math.DS"]
+  msc2020: ["47A16", "47A15", "46B20", "46B03", "46B45"]
+
+status:
+  scope: >-
+    All 18 Comparator targets in Challenge.lean are proved unconditionally using only the three
+    standard Lean axioms (propext, Quot.sound, Classical.choice). Not formalized: Corollary 1.6(i)
+    (James's reflexivity characterization of non-reflexive unconditional FDDs), concrete example
+    constructions of Argyros-Haydon X_AH / Enflo's space / classical rearrangement-invariant spaces
+    mentioned in Corollary 1.6(ii) and Remark 5.1, and the Section 6 prose remarks on Tsirelson's
+    space T and the Kalton-Peck space Z_2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Paper2.main_seqLp_prod"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.main_c0_prod"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.corollary_sobczyk_embedding"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.corollary_bessaga_pelczynski_embedding"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.corollary_james_space"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.corollary_lp_direct_sum"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Paper2.corollary_c0_direct_sum"
+      file: "Paper2/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods: []
+  notes: ""
+
+fidelity:
+  divergences: >-
+    All headline results of the manuscript (Theorem 1.1, Corollaries 1.2-1.5, Corollary 1.6(ii) in
+    general form, Lemma 2.3, Lemma 3.1, Propositions 3.2, 3.4, 4.1, 4.2, and 6.1) are formalized
+    faithfully. Omitted from the formalization: Corollary 1.6(i) (James's reflexivity theorem for
+    unconditional FDDs), constructions of the named example spaces listed in Corollary 1.2 prose
+    (C(K), C*-algebras, A(D), K(H), M-embedded spaces), Corollary 1.6(ii) prose (X_AH, E_Enflo),
+    Remark 5.1 (Rademacher complementation in rearrangement-invariant spaces), and the Section 6
+    prose remarks on Tsirelson's space T and the Kalton-Peck space Z_2.
+
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: ""
+
+alignment:
+  namespace: "Paper2"
+  statements:
+    - {source: "Theorem 1.1", lean: "main_seqLp_prod, main_c0_prod, main_complemented_seqLp, main_complemented_c0", module: "Challenge.lean", status: "proved"}
+    - {source: "Lemma 2.3 (Markushevich)", lean: "markushevich_basis", module: "Challenge.lean", status: "proved"}
+    - {source: "Corollary 1.2 (Sobczyk)", lean: "sobczyk_theorem, corollary_sobczyk_embedding, corollary_sobczyk_subspace", module: "Challenge.lean", status: "proved"}
+    - {source: "Corollary 1.3 (Bessaga-Pelczynski)", lean: "bessaga_pelczynski_theorem, corollary_bessaga_pelczynski_embedding, corollary_bessaga_pelczynski_subspace", module: "Challenge.lean", status: "proved"}
+    - {source: "Corollary 1.4 (James Space)", lean: "corollary_james_space, corollary_james_space_universal", module: "Challenge.lean", status: "proved"}
+    - {source: "Corollary 1.5 (Direct Sums)", lean: "corollary_lp_direct_sum, corollary_c0_direct_sum", module: "Challenge.lean", status: "proved"}
+    - {source: "Corollary 1.6(ii) (Closed Complements / Stability)", lean: "corollary_closed_compl_seqLp, corollary_closed_compl_c0", module: "Challenge.lean", status: "proved"}
+    - {source: "Proposition 6.1 (Sharp Boundary)", lean: "proposition_sharp_sandwich_boundary", module: "Challenge.lean", status: "proved"}
