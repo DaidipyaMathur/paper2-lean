@@ -2,7 +2,7 @@
 
 A Lean 4 (`v4.37.0-rc2`) and Mathlib formalization of **Paper 2** (*Universal Hypercyclicity on Separable Banach Spaces Containing Complemented $\ell^p$ or $c_0$*), built on the `SeqSpace` two-norm difference-coordinate tower of [`CoolRmal/transitive-operators`](https://github.com/CoolRmal/transitive-operators) (`PALOMAR-2026-12-07-000002`).
 
-All **18 Comparator targets** in [`Challenge.lean`](Challenge.lean) are proved unconditionally in [`Solution.lean`](Solution.lean) using only the three standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
+All **18 Comparator targets** in [`Paper2Challenge.lean`](Paper2Challenge.lean) are proved unconditionally in [`Paper2Solution.lean`](Paper2Solution.lean) using only the three standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
 
 ## Main formalized statements
 
@@ -19,9 +19,9 @@ All **18 Comparator targets** in [`Challenge.lean`](Challenge.lean) are proved u
 
 ## Repository layout
 
-* [`Challenge.lean`](Challenge.lean): independent specification importing only Mathlib, with all 17 target statements and deliberate proof holes.
-* [`Solution.lean`](Solution.lean): proof entry point (imports `Paper2.Main`, never `Challenge`).
-* [`Paper2/Statement.lean`](Paper2/Statement.lean): verbatim copy of the definitions of `Challenge.lean`, kept in sync by [`scripts/sync-statement.py`](scripts/sync-statement.py).
+* [`Paper2Challenge.lean`](Paper2Challenge.lean): independent specification importing only Mathlib, with all 18 target statements and deliberate proof holes.
+* [`Paper2Solution.lean`](Paper2Solution.lean): proof entry point (imports `Paper2.Main`, never `Paper2Challenge`).
+* [`Paper2/Statement.lean`](Paper2/Statement.lean): verbatim copy of the definitions of `Paper2Challenge.lean`, kept in sync by [`scripts/sync-statement.py`](scripts/sync-statement.py).
 * `Paper2/`:
   * [`TightenedSeqSpace.lean`](Paper2/TightenedSeqSpace.lean): pre-fixed tightening $\tau_m \in (0, 1]$ of the `SeqSpace` recursion.
   * [`Markushevich.lean`](Paper2/Markushevich.lean): Markushevich's theorem (1943) and sandwich weights.
@@ -30,7 +30,7 @@ All **18 Comparator targets** in [`Challenge.lean`](Challenge.lean) are proved u
   * [`Corollaries.lean`](Paper2/Corollaries.lean): Proposition 3.2 ($2 \times 2$ coupled-block factoring through $Y/K_m$), $\ell^p$- and $c_0$-direct sums, closed-complement forms, and Proposition 6.1.
   * [`James.lean`](Paper2/James.lean): completeness, separability, and complemented $\ell^2$ in `JamesSpace`.
   * [`SobczykBP.lean`](Paper2/SobczykBP.lean): Sobczyk's theorem (Veech 1971) and the Bessaga–Pełczyński theorem (1958).
-  * [`Main.lean`](Paper2/Main.lean): assembly of all 17 Comparator targets.
+  * [`Main.lean`](Paper2/Main.lean): assembly of all 18 Comparator targets.
 * [`comparator.json`](comparator.json): Comparator configuration (standard axioms only).
 * [`formalization.yaml`](formalization.yaml): Palomar metadata (v0.4 schema).
 
@@ -38,7 +38,7 @@ All **18 Comparator targets** in [`Challenge.lean`](Challenge.lean) are proved u
 
 ```bash
 lake exe cache get
-lake build Paper2 Challenge Solution
+lake build Paper2 Paper2Challenge Paper2Solution
 python3 scripts/check-lean-sources.py
 python3 scripts/sync-statement.py --check
 python3 scripts/check-proof-status.py --strict

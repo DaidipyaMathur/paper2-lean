@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements
         run: python3 scripts/check-lean-sources.py
-      - name: Check that the statement copy matches Challenge
+      - name: Check that the statement copy matches Paper2Challenge
         run: python3 scripts/sync-statement.py --check
       - name: Configure Lean and Mathlib cache
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
@@ -54,7 +54,7 @@ jobs:
           use-github-cache: true
           use-mathlib-cache: true
       - name: Build the development and the independent specification
-        run: lake build Paper2 Challenge Solution
+        run: lake build Paper2 Paper2Challenge Paper2Solution
       - name: Verify all targets use only standard axioms
         run: python3 scripts/check-proof-status.py --strict
 

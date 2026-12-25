@@ -10,7 +10,7 @@ public import Paper2.SobczykBP
 /-!
 # The main theorems (Comparator targets)
 
-The statements below match `Challenge.lean` verbatim. Each proof delegates to the development in
+The statements below match `Paper2Challenge.lean` verbatim. Each proof delegates to the development in
 `Paper2.*`.
 -/
 

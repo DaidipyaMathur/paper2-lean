@@ -15,7 +15,7 @@ public import Paper2.Main
 
 Root module importing the complete Lean 4 formalization of Paper 2:
 
-* `Paper2.Statement`: pure-Mathlib statement definitions synced verbatim from `Challenge.lean`.
+* `Paper2.Statement`: pure-Mathlib statement definitions synced verbatim from `Paper2Challenge.lean`.
 * `Paper2.TightenedSeqSpace`: pre-fixed tightening `τ_m ∈ (0, 1]` of the `SeqSpace` power
   recursion from `TransitiveOperators`, exposing `T'ext`, `Zext`, and coordinate formulas.
 * `Paper2.Markushevich`: self-contained proof of Markushevich's theorem (1943) for every
@@ -36,5 +36,5 @@ Root module importing the complete Lean 4 formalization of Paper 2:
 * `Paper2.SobczykBP`: self-contained proofs of Sobczyk's theorem (Veech 1971) and the
   Bessaga–Pełczyński theorem (1958), yielding Corollary 1.2 (`c₀ ↪ X`) and Corollary 1.3
   (`c₀ ↪ X*`).
-* `Paper2.Main`: assembly of all 17 Comparator targets matching `Challenge.lean` verbatim.
+* `Paper2.Main`: assembly of all 18 Comparator targets matching `Paper2Challenge.lean` verbatim.
 -/

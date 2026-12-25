@@ -20,8 +20,9 @@ PERMITTED = {"propext", "Quot.sound", "Classical.choice"}
 def main() -> int:
     strict = "--strict" in sys.argv[1:]
     config = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
+    solution_module = config["solution_module"]
     targets = config["theorem_names"]
-    source = "module\n\nimport Solution\n\n" + "\n".join(
+    source = f"module\n\nimport {solution_module}\n\n" + "\n".join(
         f"#print axioms {name}" for name in targets) + "\n"
     with tempfile.TemporaryDirectory(prefix="paper2-axioms-") as directory:
         audit = Path(directory) / "Audit.lean"

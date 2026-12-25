@@ -7,7 +7,7 @@ public import Mathlib
 
 This file imports only Mathlib. It states the main results of Paper 2
 (*Universal Hypercyclicity on Separable Banach Spaces Containing Complemented `ℓ^p` or `c₀`*).
-Every theorem below has a deliberate proof hole; the proofs are in `Solution`, which never
+Every theorem below has a deliberate proof hole; the proofs are in `Paper2Solution`, which never
 imports this file.
 
 All spaces are complex. An operator `T : X →L[ℂ] X` is *transitive* (`IsTransitive T`) when its

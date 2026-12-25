@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Paper2Challenge",
+  "solution_module": "Paper2Solution",
   "theorem_names": [
     "Paper2.main_seqLp_prod",
     "Paper2.main_c0_prod",
