@@ -1,10 +1,19 @@
-Invariant Subspace Problem for L^p(N x [0, 1), C) (1 < p < infinity)
-Copyright 2026 Daidipya Mathur and Devansh Gupta
+Universal Hypercyclicity on Separable Banach Spaces Containing Complemented l^p or c_0 (paper2-lean)
+Copyright 2026 Daidipya Mathur
 
-This project includes and builds upon work originally developed by
-Anthropic, PBC (Copyright 2026 Anthropic, PBC), licensed under the
-Apache License, Version 2.0.
+Licensed under the Apache License, Version 2.0 (the "License").
 
-Modifications include the L^p cell embedding (Minimal/EmbedLp.lean),
-generalization of the main theorem to all 1 < p < infinity, norm
-normalization (||T|| <= 1), and non-vacuity/axiom audit files.
+This project depends on and builds upon CoolRmal/transitive-operators
+(PALOMAR-2026-12-07-000002, rev 370686330be62860af62527c9f4aa1683fb56afe),
+licensed under the Apache License, Version 2.0, for the SeqSpace two-norm
+difference-coordinate tower primitives, weight certificates, PathLemma,
+and PowerLemma.
+
+Original developments in this repository include the tightened sequence-space
+power recursion (Paper2/TightenedSeqSpace.lean), the self-contained proof of
+Markushevich's theorem (Paper2/Markushevich.lean), the basis-free sandwich
+construction and main theorems (Paper2/Sandwich.lean, Paper2/MainTheorem.lean),
+geometric corollaries and sharp boundary analysis (Paper2/Corollaries.lean),
+the concrete construction and complementation of complex James space
+(Paper2/James.lean), and self-contained proofs of Sobczyk's theorem and the
+Bessaga-Pelczynski theorem (Paper2/SobczykBP.lean).

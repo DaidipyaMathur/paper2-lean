@@ -135,8 +135,20 @@ status:
       comparator_config: "comparator.json"
 
 automation:
-  methods: []
-  notes: ""
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Interactive AI-assisted Lean 4 formalization session in Google Antigravity, with the
+        maintainer running local `lake build` and Comparator checks and resolving occasional
+        residual tactic errors directly.
+      prompting_notes: >-
+        The maintainer directed the mathematical scope, theorem selection (including Markushevich's
+        theorem, Sobczyk's theorem, Bessaga-Pelczynski, and complex James space), and compiler
+        feedback loop.
+  notes: >-
+    Human-directed AI-assisted formalization; the maintainer ran local builds, fixed residual build
+    errors, and verified Comparator and GitHub Actions checks.
 
 fidelity:
   divergences: >-
