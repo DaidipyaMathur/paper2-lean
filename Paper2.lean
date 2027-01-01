@@ -27,7 +27,7 @@ Root module importing the complete Lean 4 formalization of Paper 2:
   (`hasHypercyclicExponential_seqLp_prod`, `hasHypercyclicExponential_c0_prod`, and their
   complemented-subspace forms).
 * `Paper2.Corollaries`: pathological summand stability, closed-complemented subspaces,
-  arbitrary `ℓ^p`- and `c₀`-direct sums (Corollary 1.5), `ℓ²`-absorbing spaces, Proposition 3.2
+  natural-number-indexed `ℓ^p`- and `c₀`-direct sums (Corollary 1.5), `ℓ²`-absorbing spaces, Proposition 3.2
   (`Y / K_m` factoring of the coupled blocks), and Proposition 6.1 (sharpness of the complemented
   `ℓ^p`/`c₀` boundary).
 * `Paper2.James`: concrete complex James space `JamesSpace`, completeness, separability,

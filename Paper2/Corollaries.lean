@@ -15,8 +15,8 @@ Derives from Theorem 1.1 (`Paper2.MainTheorem`):
    `hasHypercyclicExponential_of_isCompl_c0`): if `M` and `N` are closed complementary
    subspaces of a separable complex Banach space `X` (`IsCompl M N`) with `M ≃L[ℂ] SeqLp p`
    (or `C0`), then `HasHypercyclicExponential X`.
-3. **Arbitrary `ℓ^p`-direct sums** (`hasHypercyclicExponential_lp_sum`,
-   `hasHypercyclicExponential_lp_const`): for every `1 ≤ p < ∞` and every family
+3. **Natural-number-indexed `ℓ^p`-direct sums** (`hasHypercyclicExponential_lp_sum`,
+   `hasHypercyclicExponential_lp_const`): for every `1 ≤ p < ∞` and every `ℕ`-indexed family
    `(E_n)_{n ∈ ℕ}` of nontrivial separable complex Banach spaces, `lp E p` satisfies
    `HasHypercyclicExponential`, strictly generalizing Grivaux–Roginskaya (2014, Theorem 1.1).
 4. **James-type `ℓ²`-absorbing spaces** (`hasHypercyclicExponential_of_equiv_seqLp2_prod`):
@@ -94,10 +94,10 @@ theorem hasHypercyclicExponential_of_isCompl_c0
     (eZ.symm.prodCongr (ContinuousLinearEquiv.refl ℂ N)).trans e
   exact hasHypercyclicExponential_of_equiv e' (hasHypercyclicExponential_c0_prod N)
 
-/-! ### Arbitrary `ℓ^p`-direct sums of nontrivial separable Banach spaces (Corollary 1.4) -/
+/-! ### Natural-number-indexed `ℓ^p`-direct sums of nontrivial separable Banach spaces (Corollary 1.5) -/
 
-/-- The `ℓ^p`-direct sum (`1 ≤ p < ∞`) of a countable family of separable Banach spaces is
-separable. -/
+/-- The `ℓ^p`-direct sum (`1 ≤ p < ∞`) of a natural-number-indexed family of separable Banach
+spaces is separable. -/
 theorem separableSpace_lp (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace ℂ (E n)]
     [∀ n, TopologicalSpace.SeparableSpace (E n)] :
@@ -154,8 +154,8 @@ theorem separableSpace_lp (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     _ < ε / 2 + ε / 2 := add_lt_add (hsum_diff.trans_lt hsum_lt) hxn
     _ = ε := add_halves ε
 
-/-- **Corollary 1.4 (`ℓ^p`-direct sums)**: for every `1 ≤ p < ∞` and every countable family
-`(E_n)_{n ∈ ℕ}` of nontrivial separable complex Banach spaces (without any basis, FDD, or
+/-- **Corollary 1.5 (`ℓ^p`-direct sums)**: for every `1 ≤ p < ∞` and every natural-number-indexed
+family `(E_n)_{n ∈ ℕ}` of nontrivial separable complex Banach spaces (without any basis, FDD, or
 approximation property hypothesis), the `ℓ^p`-direct sum `lp E p` satisfies
 `HasHypercyclicExponential`. -/
 theorem hasHypercyclicExponential_lp_sum (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
@@ -296,7 +296,7 @@ theorem hasHypercyclicExponential_of_equiv_seqLp2_prod
   hasHypercyclicExponential_of_equiv e.symm
     (hasHypercyclicExponential_seqLp_prod 2 (by norm_num) X)
 
-/-! ### Arbitrary `c₀`-direct sums of nontrivial separable Banach spaces (Corollary 1.5, `c₀` case) -/
+/-! ### Natural-number-indexed `c₀`-direct sums of nontrivial separable Banach spaces (Corollary 1.5, `c₀` case) -/
 
 /-- The closed `c₀`-direct sum submodule of `lp E ⊤`: sequences `(x_n)` with `‖x_n‖ → 0`. -/
 def c0SumSubmodule (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace ℂ (E n)] :
@@ -359,7 +359,7 @@ theorem single_mem_c0SumSubmodule {E : ℕ → Type*} [∀ n, NormedAddCommGroup
   have hne : n ≠ k := by omega
   simp [hne]
 
-/-- The `c₀`-direct sum of a countable family of separable Banach spaces is separable. -/
+/-- The `c₀`-direct sum of a natural-number-indexed family of separable Banach spaces is separable. -/
 theorem separableSpace_c0Sum (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)]
     [∀ n, NormedSpace ℂ (E n)] [∀ n, TopologicalSpace.SeparableSpace (E n)] :
     TopologicalSpace.SeparableSpace (C0Sum E) := by
@@ -414,9 +414,9 @@ theorem separableSpace_c0Sum (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)] at h
     exact h.le
 
-/-- **Corollary 1.4 (`c₀`-direct sums)**: for every countable family `(E_n)_{n ∈ ℕ}` of nontrivial
-separable complex Banach spaces (without any basis, FDD, or approximation property hypothesis),
-the `c₀`-direct sum `C0Sum E` satisfies `HasHypercyclicExponential`. -/
+/-- **Corollary 1.5 (`c₀`-direct sums)**: for every natural-number-indexed family `(E_n)_{n ∈ ℕ}`
+of nontrivial separable complex Banach spaces (without any basis, FDD, or approximation property
+hypothesis), the `c₀`-direct sum `C0Sum E` satisfies `HasHypercyclicExponential`. -/
 theorem hasHypercyclicExponential_c0_sum
     (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace ℂ (E n)]
     [∀ n, CompleteSpace (E n)] [∀ n, TopologicalSpace.SeparableSpace (E n)]

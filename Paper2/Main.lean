@@ -251,10 +251,11 @@ theorem corollary_james_space_universal
   exact hasHypercyclicExponential_of_equiv φIso.symm.toContinuousLinearEquiv
     hasHypercyclicExponential_jamesSpace
 
-/-! #### Corollary 1.5: Arbitrary `ℓ^p`- and `c₀`-Direct Sums -/
+/-! #### Corollary 1.5: Natural-Number-Indexed `ℓ^p`- and `c₀`-Direct Sums -/
 
-/-- **Corollary 1.5 (`ℓ^p`-direct sums)**: for `1 ≤ p < ∞` and any countable family of nontrivial
-separable complex Banach spaces, `lp E p` satisfies `HasHypercyclicExponential`. -/
+/-- **Corollary 1.5 (`ℓ^p`-direct sums)**: for `1 ≤ p < ∞` and any natural-number-indexed family
+`E : ℕ → Type*` of nontrivial separable complex Banach spaces, `lp E p` satisfies
+`HasHypercyclicExponential`. -/
 theorem corollary_lp_direct_sum (p : ENNReal) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace ℂ (E n)]
     [∀ n, CompleteSpace (E n)] [∀ n, TopologicalSpace.SeparableSpace (E n)]
@@ -262,9 +263,9 @@ theorem corollary_lp_direct_sum (p : ENNReal) [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     HasHypercyclicExponential (lp E p) :=
   hasHypercyclicExponential_lp_sum p hp E
 
-/-- **Corollary 1.5 (`c₀`-direct sums)**: for any countable family of nontrivial separable complex
-Banach spaces, the closed `c₀`-direct sum submodule `{ x ∈ lp E ⊤ | ‖x n‖ → 0 }` exists and
-satisfies `HasHypercyclicExponential`. -/
+/-- **Corollary 1.5 (`c₀`-direct sums)**: for any natural-number-indexed family `E : ℕ → Type*` of
+nontrivial separable complex Banach spaces, the closed `c₀`-direct sum submodule
+`{ x ∈ lp E ⊤ | ‖x n‖ → 0 }` exists and satisfies `HasHypercyclicExponential`. -/
 theorem corollary_c0_direct_sum
     (E : ℕ → Type*) [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace ℂ (E n)]
     [∀ n, CompleteSpace (E n)] [∀ n, TopologicalSpace.SeparableSpace (E n)]

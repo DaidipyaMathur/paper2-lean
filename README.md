@@ -1,6 +1,8 @@
 # Universal Hypercyclicity on Separable Banach Spaces Containing Complemented $\ell^p$ or $c_0$
 
-A Lean 4 (`v4.37.0-rc2`) and Mathlib formalization of **Paper 2** (*Universal Hypercyclicity on Separable Banach Spaces Containing Complemented $\ell^p$ or $c_0$*), built on the `SeqSpace` two-norm difference-coordinate tower of [`CoolRmal/transitive-operators`](https://github.com/CoolRmal/transitive-operators) (`PALOMAR-2026-12-07-000002`).
+A Lean 4 (`v4.37.0-rc2`) and Mathlib formalization combining classical Banach-space structure theorems (Markushevich 1943, Sobczyk 1941 via Veech 1971, Bessaga–Pełczyński 1958, and complex James space) with the Basis-Free Sandwich Factorization theorem and geometric corollaries of **Paper 2** (*Universal Hypercyclicity on Separable Banach Spaces Containing Complemented $\ell^p$ or $c_0$*), built on the `SeqSpace` two-norm difference-coordinate tower of [`CoolRmal/transitive-operators`](https://github.com/CoolRmal/transitive-operators) (`PALOMAR-2026-12-07-000002`).
+
+Read's constructions on $\ell^1$ (1988, 1997) and `PALOMAR-2026-12-07-000002` treat the base sequence spaces $\ell^p(\mathbb{N})$ ($1 \le p < \infty$) and $c_0(\mathbb{N})$ alone (zero complement); Theorem 1.1 extends the full `HasHypercyclicExponential` conclusion to $Z \times Y$ for an *arbitrary* separable complex Banach space complement $Y$ (with no Schauder basis, FDD, or approximation property assumed).
 
 All **18 Comparator targets** in [`Paper2Challenge.lean`](Paper2Challenge.lean) are proved unconditionally in [`Paper2Solution.lean`](Paper2Solution.lean) using only the three standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
 
@@ -13,7 +15,7 @@ All **18 Comparator targets** in [`Paper2Challenge.lean`](Paper2Challenge.lean) 
 | `sobczyk_theorem`, `corollary_sobczyk_embedding`, `corollary_sobczyk_subspace` | **Corollary 1.2** | Self-contained proof of Sobczyk's theorem (1941, Veech's 1971 cluster-point proof) and universal hypercyclicity whenever $c_0 \hookrightarrow X$ (no complementation hypothesis). |
 | `bessaga_pelczynski_theorem`, `corollary_bessaga_pelczynski_embedding`, `corollary_bessaga_pelczynski_subspace` | **Corollary 1.3** | Self-contained proof of the Bessaga–Pełczyński theorem (1958, Theorem 4: $c_0 \hookrightarrow X^* \implies$ complemented $\ell^1 \hookrightarrow X$) and the resulting universal hypercyclicity sweep. |
 | `corollary_james_space`, `corollary_james_space_universal` | **Corollary 1.4** | Existence and universal hypercyclicity of the concrete complex James space $J$ (and every isometric realization of it). |
-| `corollary_lp_direct_sum`, `corollary_c0_direct_sum` | **Corollary 1.5** | Universal hypercyclicity on arbitrary countable $\ell^p$-direct sums ($1 \le p < \infty$) and $c_0$-direct sums (`C0Sum`) of nontrivial separable complex Banach spaces. |
+| `corollary_lp_direct_sum`, `corollary_c0_direct_sum` | **Corollary 1.5** | Universal hypercyclicity on natural-number-indexed $\ell^p$-direct sums ($1 \le p < \infty$) and $c_0$-direct sums (`C0Sum`) of nontrivial separable complex Banach spaces (requiring a nontrivial summand at every $n \in \mathbb{N}$). |
 | `corollary_closed_compl_seqLp`, `corollary_closed_compl_c0` | **Corollary 1.6(ii)** | Closed-complemented subspace / pathological-summand stability forms. |
 | `proposition_sharp_sandwich_boundary` | **Proposition 6.1** | Sharpness of the complemented $\ell^p$/$c_0$ boundary for bounded linear sandwiches. |
 
